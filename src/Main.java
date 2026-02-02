@@ -26,7 +26,8 @@ public class Main {
         }
     }
 
-    public static int calculationDays(int deliveryDistance, int delivery) {
+    public static int calculationDays(int deliveryDistance) {
+    int delivery = 1;
         if (deliveryDistance < 20 && deliveryDistance >= 0) {
             delivery = delivery;
         } else if (deliveryDistance < 60 && deliveryDistance >= 20) {
@@ -58,8 +59,8 @@ public class Main {
         System.out.println();
         System.out.println("Задача №3 ");
         int deliveryDistance = 95;
-        int delivery = 1;
-        delivery = calculationDays(deliveryDistance, delivery);
+        int delivery;
+        delivery = calculationDays(deliveryDistance);
         if (delivery == 0) {
             System.out.println("На такое расстояние доставки нет");
         } else {
