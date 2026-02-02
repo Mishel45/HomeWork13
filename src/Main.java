@@ -25,15 +25,16 @@ public class Main {
             System.out.println("Установите облегченную версию приложения для Android по ссылке");
         }
     }
-    public static int calculationDays ( int deliveryDistance, int delivery ){
+
+    public static int calculationDays(int deliveryDistance, int delivery) {
         if (deliveryDistance < 20 && deliveryDistance >= 0) {
             delivery = delivery;
-        }else if (deliveryDistance < 60 && deliveryDistance >= 20) {
+        } else if (deliveryDistance < 60 && deliveryDistance >= 20) {
             delivery = delivery + 1;
         } else if (deliveryDistance < 100 && deliveryDistance >= 60) {
             delivery = delivery + 2;
         } else {
-            delivery = delivery + 3;
+            delivery = 0;
         }
         return delivery;
     }
@@ -59,12 +60,11 @@ public class Main {
         int deliveryDistance = 95;
         int delivery = 1;
         delivery = calculationDays(deliveryDistance, delivery);
-        if (delivery == 4) {
-            System.out.println("На такое расстояние доставки нет");;
-        }else {
+        if (delivery == 0) {
+            System.out.println("На такое расстояние доставки нет");
+        } else {
             System.out.println("Потребуется дней: " + delivery);
         }
-
 
     }
 }
